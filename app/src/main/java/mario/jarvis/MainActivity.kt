@@ -56,9 +56,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
     override fun onInit(s: Int) { tts.language = java.util.Locale.FRANCE }
 
-    fun js(ev: String, data: String) = web.post {
-        web.evaluateJavascript("onNative('$ev',${JSONObject.quote(data)})", null)
-    }
+        fun js(ev: String, data: String) {
+        web.post { web.evaluateJavascript("onNative('$ev',${JSONObject.quote(data)})", null) }
+        }
 
     fun nameOf(n: String): String {
         if (n.isEmpty()) return ""
@@ -211,4 +211,5 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         // Android 10+ interdit l'activation directe du Wi-Fi : on ouvre le panneau système.
         @JavascriptInterface fun wifi() { startActivity(Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)) }
     }
-}￼Enter
+}
+
